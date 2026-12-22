@@ -11,6 +11,11 @@ class ARC
 				"status" => "fail",
 				"error" => "Could not parse ARC-Seal header ($x)"
 			];
+			// 4.1.3
+			if (isset($tl["h"])) return [
+				"status" => "fail",
+				"error" => "ARC-Seal header ($x) contains a h= tag"
+			];
 			$i = $tl["i"];
 			if (isset($arcset[$i]["seal"])) return [
 				"status" => "fail",
