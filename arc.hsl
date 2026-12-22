@@ -16,6 +16,11 @@ class ARC
 				"status" => "fail",
 				"error" => "ARC-Seal header ($x) contains a h= tag"
 			];
+			foreach (["i", "a", "b", "d", "s", "cv"] as $tag)
+				if (!isset($tl[$tag]) or $tl[$tag] == "") return [
+					"status" => "fail",
+					"error" => "ARC-Seal header ($x) is missing the $tag= tag"
+				];
 			$i = $tl["i"];
 			if (isset($arcset[$i]["seal"])) return [
 				"status" => "fail",
