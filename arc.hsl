@@ -144,6 +144,10 @@ class ARC
 				"status" => "fail",
 				"error" => "ARC-Seal (i=$i) could not be verified. DNS error for $dns: " . $txt["error"]
 			];
+			if (!isset($txt["result"][0])) return [
+				"status" => "fail",
+				"error" => "ARC-Seal (i=$i) could not be verified. No TXT record for $dns"
+			];
 
 			$pub = base64_decode(static::taglist($txt["result"][0])["p"]);
 
