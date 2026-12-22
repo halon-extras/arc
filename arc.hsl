@@ -3,8 +3,9 @@ class ARC
 	static function chainValidate($mime)
 	{
 		$arcset = [];
-		foreach ($mime->getHeaders("ARC-Seal") as $x => $header)
+		foreach ($mime->getHeaders("ARC-Seal", ["field" => true]) as $x => $header)
 		{
+			$header = str_strip(pcre_replace(''/[\r\n]/'', "", str_split($header, ":", 2)[1]));
 			$tl = static::taglist($header);
 			if (!$tl) return [
 				"status" => "fail",
@@ -49,8 +50,9 @@ class ARC
 			];
 		}
 
-		foreach ($mime->getHeaders("ARC-Authentication-Results") as $x => $header)
+		foreach ($mime->getHeaders("ARC-Authentication-Results", ["field" => true]) as $x => $header)
 		{
+			$header = str_strip(pcre_replace(''/[\r\n]/'', "", str_split($header, ":", 2)[1]));
 			$h = pcre_match(''/^i\s*=\s*([0-9]{1,2})\s*;\s*(.*?)$/'', $header);
 			$i = $h[1];
 			if (!$i) return [
