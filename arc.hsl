@@ -251,7 +251,7 @@ class ARC
 
 	static function taglist($list)
 	{
-		$result = pcre_match_all(''/[\s]*([a-z0-9_]+)[\s]*=[\s]*([\x21-\x3A\x3C-\x7E\s]*?)[\s]*(;|$)/'', $list);
+		$result = pcre_match_all(''/[\s]*([A-Za-z0-9_]+)[\s]*=[\s]*([\x21-\x3A\x3C-\x7E\s]*?)[\s]*(;|$)/'', $list);
 		if (!$result or array_join($result[0]) != $list)
 			return none;
 		$tags = [];
