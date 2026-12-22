@@ -124,7 +124,7 @@ class ARC
 				$data .= static::header_canonicalization(pcre_replace(''/[\r\n]/'', "", $arcset[$x]["ams"]["h"])) . "\r\n";
 				$seal = $arcset[$x]["seal"]["h"];
 				if ($x == $i)
-					$seal = str_replace($arcset[$x]["seal"]["tl"]["b"], "", $seal);
+					$seal = pcre_replace(''/(^|;)(\s*b\s*=)[^;]*/'', "$1$2", $seal);
 				$seal = static::header_canonicalization("ARC-Seal:" . $seal);
 
 				$data .= $seal;
